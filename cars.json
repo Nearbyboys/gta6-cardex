@@ -1,0 +1,30 @@
+
+[
+    {
+        "id": 1,
+        "name": "Test Supercar",
+        "category": "Supercars",
+        "location": "Vice City - Downtown",
+        "position": [500, 500],
+        "image": "assets/cars/car1.jpg",
+        "trackerType": "Yellow"
+    },
+    {
+        "id": 2,
+        "name": "Test Muscle Car",
+        "category": "Muscle Cars",
+        "location": "Vice City - Beach",
+        "position": [300, 700],
+        "image": "assets/cars/car2.jpg",
+        "trackerType": "Red"
+    },
+    {
+        "id": 3,
+        "name": "Test SUV",
+        "category": "SUVs",
+        "location": "Leonida - Countryside",
+        "position": [750, 300],
+        "image": "assets/cars/car3.jpg",
+        "trackerType": "None"
+    }
+]

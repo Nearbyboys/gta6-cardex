@@ -1,0 +1,889 @@
+
+/* =========================================
+   VICE CITY GARAGE
+   GTA 6 INSPIRED THEME
+   Car Explorer LEFT | Full Map RIGHT
+========================================= */
+
+/* GTA 6 colour palette */
+:root {
+    --vc-bg: #090d19;
+    --vc-panel: #121a2b;
+    --vc-panel-light: #1a263b;
+    --vc-pink: #ff4fa3;
+    --vc-cyan: #35d9e8;
+    --vc-orange: #ff9b54;
+    --vc-text: #f3f5ff;
+    --vc-muted: #aab5ca;
+    --vc-border: #34435d;
+}
+
+/* =========================================
+   PAGE BACKGROUND
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(
+            ellipse at 15% 5%,
+            rgba(255, 79, 163, 0.13),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 85% 10%,
+            rgba(53, 217, 232, 0.12),
+            transparent 35%
+        ),
+        var(--vc-bg);
+
+    color: var(--vc-text);
+    font-family: Arial, sans-serif;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+header {
+    background: linear-gradient(
+        100deg,
+        #11182a,
+        #20213c,
+        #171b30
+    );
+
+    border-bottom: 2px solid var(--vc-pink);
+    padding: 18px 24px;
+}
+
+h1 {
+    color: var(--vc-text);
+    text-shadow: 0 0 14px rgba(255, 79, 163, 0.4);
+}
+
+h2, h3 {
+    color: var(--vc-text);
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.main-container {
+    display: grid;
+
+    /* Left explorer | Right map */
+    grid-template-columns: 300px minmax(0, 1fr);
+
+    gap: 18px;
+    padding: 18px;
+
+    width: 100%;
+    max-width: 1800px;
+    margin: 0 auto;
+
+    align-items: start;
+}
+
+/* =========================================
+   CAR EXPLORER - LEFT SIDE
+========================================= */
+
+.car-panel {
+    grid-column: 1;
+    grid-row: 1;
+
+    width: 100%;
+    max-width: 300px;
+
+    /* Keep explorer within map height */
+    max-height: min(78vh, 900px);
+    overflow-y: auto;
+
+    background: linear-gradient(
+        145deg,
+        #172238,
+        #101727
+    );
+
+    border: 1px solid var(--vc-border);
+    border-top: 3px solid var(--vc-pink);
+
+    border-radius: 14px;
+    padding: 18px;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Explorer scrollbar */
+
+.car-panel::-webkit-scrollbar {
+    width: 6px;
+}
+
+.car-panel::-webkit-scrollbar-thumb {
+    background: var(--vc-pink);
+    border-radius: 10px;
+}
+
+/* =========================================
+   MAP SECTION - RIGHT SIDE
+========================================= */
+
+.map-section {
+    grid-column: 2;
+    grid-row: 1;
+
+    width: 100%;
+    min-width: 0;
+
+    background: #101827;
+
+    border: 1px solid var(--vc-border);
+    border-top: 3px solid var(--vc-cyan);
+
+    border-radius: 14px;
+    padding: 12px;
+
+    overflow: hidden;
+}
+
+/* =========================================
+   MAP SIZE
+========================================= */
+
+#map {
+    display: block;
+
+    width: 100%;
+
+    /* Map height follows the screen */
+    height: min(78vh, 900px);
+
+    min-height: 500px;
+
+    background: #202b3a;
+
+    border: 1px solid var(--vc-border);
+    border-radius: 9px;
+
+    z-index: 1;
+}
+
+/* =========================================
+   CAR LOCATION MARKERS
+========================================= */
+
+
+/* =========================================
+   GTA 6 CARDEX - 3D MAP MARKERS
+========================================= */
+
+.car-map-marker {
+    position: relative;
+    width: 28px;
+    height: 28px;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        var(--marker-color) 35%,
+        color-mix(in srgb, var(--marker-color), black 35%)
+    );
+
+    border: 2px solid white;
+    border-radius: 50% 50% 50% 0;
+
+    transform: rotate(-45deg);
+
+    box-shadow:
+        3px 4px 6px rgba(0, 0, 0, 0.65),
+        0 0 12px var(--marker-color),
+        inset 2px 2px 4px rgba(255, 255, 255, 0.65);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.car-map-marker span {
+    width: 9px;
+    height: 9px;
+    background: white;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 5px white,
+        inset 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+button,
+.save-car-btn {
+    background: linear-gradient(
+        100deg,
+        #ff4fa3,
+        #b94cff
+    );
+
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    padding: 10px 15px;
+
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+button:hover,
+.save-car-btn:hover {
+    filter: brightness(1.15);
+
+    box-shadow:
+        0 0 14px rgba(255, 79, 163, 0.4);
+}
+
+/* =========================================
+   SEARCH AND FORM INPUTS
+========================================= */
+
+input,
+select,
+textarea {
+    background: #0c1423;
+
+    color: var(--vc-text);
+
+    border: 1px solid var(--vc-border);
+    border-radius: 7px;
+
+    padding: 10px;
+
+    width: 100%;
+    max-width: 100%;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+
+    border-color: var(--vc-cyan);
+
+    box-shadow:
+        0 0 8px rgba(53, 217, 232, 0.2);
+}
+
+/* Placeholder text */
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--vc-muted);
+}
+
+/* =========================================
+   MODAL - ADD CAR FORM
+========================================= */
+
+.modal-content {
+    background: #121a2b;
+
+    color: var(--vc-text);
+
+    border: 1px solid var(--vc-border);
+    border-top: 3px solid var(--vc-pink);
+
+    border-radius: 14px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    background: #0c1423;
+
+    color: var(--vc-muted);
+
+    border-top: 1px solid var(--vc-border);
+
+    padding: 18px;
+    text-align: center;
+}
+
+/* =========================================
+   TABLET AND MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 850px) {
+
+    .main-container {
+        grid-template-columns: 1fr;
+        padding: 12px;
+        gap: 14px;
+    }
+
+    /* Map first on mobile */
+    .map-section {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    /* Explorer below map */
+    .car-panel {
+        grid-column: 1;
+        grid-row: 2;
+
+        max-width: none;
+        max-height: 450px;
+    }
+
+    #map {
+        height: 65vh;
+        min-height: 400px;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 480px) {
+
+    header {
+        padding: 14px;
+    }
+
+    .main-container {
+        padding: 8px;
+        gap: 10px;
+    }
+
+    .map-section {
+        padding: 7px;
+    }
+
+    #map {
+        height: 55vh;
+        min-height: 350px;
+    }
+
+    .car-panel {
+        padding: 14px;
+    }
+}
+
+/* =========================================
+   GTA 6 CARDEX - HEADER AND MAP HEADING
+========================================= */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 24px;
+}
+
+.brand h1 {
+    font-size: 30px;
+    letter-spacing: 2px;
+    margin: 0;
+    color: #ff4fa3;
+}
+
+.brand p {
+    margin: 6px 0 0;
+    color: #35d9e8;
+    letter-spacing: 2px;
+    font-size: 11px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+/* Car count centred above map heading */
+.car-counter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin: 2px auto 18px;
+    padding: 12px;
+    background: linear-gradient(135deg, #1b2840, #17172f);
+    border: 1px solid #ff4fa3;
+    border-radius: 12px;
+    max-width: 220px;
+    box-shadow: 0 0 16px rgba(255, 79, 163, 0.15);
+}
+
+.car-counter #carCount {
+    font-size: 30px;
+    font-weight: bold;
+    color: #35d9e8;
+}
+
+.counter-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #ff9b54;
+    font-weight: bold;
+}
+
+.map-heading {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.map-heading h2 {
+    color: #ff4fa3;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+
+.map-heading p {
+    color: #aab5ca;
+    margin-top: 0;
+}
+
+/* Welcome panel */
+.empty-state {
+    text-align: center;
+}
+
+.empty-state h2 {
+    color: #35d9e8;
+    letter-spacing: 1px;
+}
+
+/* Mobile header */
+@media (max-width: 600px) {
+    .header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .header-actions {
+        justify-content: center;
+    }
+
+    .brand h1 {
+        font-size: 24px;
+    }
+}
+
+/* ==================================
+   GTA 6 CARDEX - VEHICLE MAP MARKERS
+================================== */
+
+.car-map-marker {
+    --marker-color: #9DAABD;
+
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    background: var(--marker-color);
+
+    border: 2px solid rgba(255, 255, 255, 0.95);
+    border-radius: 50% 50% 50% 8px;
+
+    transform: rotate(-45deg);
+
+    box-shadow:
+        0 3px 8px rgba(0, 0, 0, 0.45),
+        0 0 12px color-mix(in srgb, var(--marker-color), transparent 45%);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Vehicle icon */
+.car-map-marker span {
+    width: 17px;
+    height: 17px;
+
+    display: block;
+
+    background: #20242c;
+
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 17h14l1-6-2-5H6l-2 5 1 6Z'/%3E%3Cpath d='M4 11h16M7 17v2m10-2v2M7 7l-1-2m12 2 1-2'/%3E%3Ccircle cx='7' cy='14' r='1'/%3E%3Ccircle cx='17' cy='14' r='1'/%3E%3C/svg%3E") center / contain no-repeat;
+
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 17h14l1-6-2-5H6l-2 5 1 6Z'/%3E%3Cpath d='M4 11h16M7 17v2m10-2v2M7 7l-1-2m12 2 1-2'/%3E%3Ccircle cx='7' cy='14' r='1'/%3E%3Ccircle cx='17' cy='14' r='1'/%3E%3C/svg%3E") center / contain no-repeat;
+
+    transform: rotate(45deg);
+}
+
+/* Red tracker icon contrast */
+.car-map-marker[style*="#D94343"] span {
+    background: #ffffff;
+}
+
+/* Hover effect */
+.leaflet-marker-icon:hover .car-map-marker {
+    transform: rotate(-45deg) scale(1.18);
+
+    box-shadow:
+        0 5px 12px rgba(0, 0, 0, 0.55),
+        0 0 18px var(--marker-color);
+    z-index: 1000;
+}
+
+/* Tooltip styling */
+.leaflet-tooltip {
+    background: #171c26;
+    color: #ffffff;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 7px;
+
+    padding: 7px 11px;
+
+    font-weight: 600;
+    font-size: 12px;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.leaflet-tooltip:before {
+    border-top-color: #171c26;
+}
+
+/* =================================
+   GTA 6 CARDEX - VEHICLE DETAIL CARD
+================================= */
+
+.car-detail-card {
+    width: 100%;
+    overflow: hidden;
+    background: #171c26;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+.car-detail-image {
+    width: 100%;
+    height: 210px;
+    background: #252c36;
+    overflow: hidden;
+}
+
+.car-detail-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.car-detail-content {
+    padding: 18px;
+}
+
+.car-detail-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.car-detail-label {
+    color: #e85b91;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.car-detail-id {
+    color: #8994a6;
+    font-size: 11px;
+}
+
+.car-detail-content h2 {
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 800;
+    margin: 12px 0 7px;
+    overflow-wrap: anywhere;
+}
+
+.car-detail-category {
+    display: inline-block;
+    color: #75d9e8;
+    background: rgba(117,217,232,0.1);
+    border: 1px solid rgba(117,217,232,0.2);
+    border-radius: 20px;
+    padding: 6px 11px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.car-detail-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.1);
+    margin: 20px 0;
+}
+
+.car-detail-info {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.car-detail-row {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.detail-label {
+    color: #8994a6;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.detail-value {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.tracker-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.tracker-dot {
+    width: 11px;
+    height: 11px;
+    display: inline-block;
+    border-radius: 50%;
+    box-shadow: 0 0 9px currentColor;
+}
+
+.car-detail-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 25px;
+    padding-top: 13px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    color: #e85b91;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.car-detail-footer span {
+    color: #8994a6;
+    font-weight: 600;
+}
+
+/* CAR EDIT AND DELETE ACTIONS */
+
+.car-detail-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.car-detail-actions button {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 8px;
+    border: 0;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.car-detail-actions button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+.car-action-edit {
+    background: #75d9e8;
+    color: #171c26;
+}
+
+.car-action-delete {
+    background: #D94343;
+    color: #ffffff;
+}
+
+/* VEHICLE STATISTICS DASHBOARD */
+
+.stats-dashboard {
+    margin: 20px 0;
+    padding: 22px;
+    background: #111923;
+    border: 1px solid #263644;
+    border-radius: 12px;
+}
+
+.stats-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stats-eyebrow {
+    color: #75d9e8;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.stats-heading h2 {
+    margin: 5px 0 0;
+    color: #ffffff;
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+.stats-total {
+    text-align: right;
+}
+
+.stats-total span {
+    display: block;
+    color: #75d9e8;
+    font-size: 30px;
+    font-weight: 900;
+}
+
+.stats-total small {
+    color: #8495a8;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.stat-card {
+    padding: 16px 12px;
+    background: #192532;
+    border: 1px solid #2a3a49;
+    border-radius: 8px;
+}
+
+.stat-card span {
+    display: block;
+    color: #9aabba;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.stat-card strong {
+    display: block;
+    margin-top: 9px;
+    color: #ffffff;
+    font-size: 25px;
+}
+
+.tracker-stats {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #293744;
+}
+
+.tracker-stat-title {
+    color: #8495a8;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.tracker-stat-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 13px;
+}
+
+.tracker-stat-items div {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #c5d0db;
+    font-size: 12px;
+}
+
+.tracker-stat-items strong {
+    color: #ffffff;
+    margin-left: 3px;
+}
+
+.tracker-stat-items i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.yellow-dot {
+    background: #F5C542;
+}
+
+.red-dot {
+    background: #D94343;
+}
+
+.none-dot {
+    background: #9DAABD;
+}
+
+@media (max-width: 900px) {
+    .stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .stats-dashboard {
+        padding: 15px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
