@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>GTA 6 Cardex | Leonida Vehicle Explorer</title>
+    <title>GTA 6 Cardex | Leonida Explorer</title>
 
     <!-- Main CSS -->
     <link rel="stylesheet" href="style.css">
@@ -25,31 +25,31 @@
 
         <div class="brand">
             <h1>GTA 6 CARDEX</h1>
-            <p>LEONIDA VEHICLE DATABASE</p>
+            <p>LEONIDA DATABASE</p>
         </div>
 
         <div class="header-actions">
             <button id="addCarBtn" class="add-car-btn">
-                + ADD CAR
+                + ADD ITEM
             </button>
         </div>
 
     </header>
 
 
-    <!-- CAR STATISTICS DASHBOARD -->
+    <!-- COLLECTION STATISTICS DASHBOARD -->
     <section class="stats-dashboard">
 
         <div class="stats-heading">
 
             <div>
                 <span class="stats-eyebrow">YOUR COLLECTION</span>
-                <h2>VEHICLE STATISTICS</h2>
+                <h2>COLLECTION STATISTICS</h2>
             </div>
 
             <div class="stats-total">
                 <span id="totalCars">0</span>
-                <small>VEHICLES FOUND</small>
+                <small>ITEMS FOUND</small>
             </div>
 
         </div>
@@ -81,6 +81,26 @@
             <div class="stat-card">
                 <span>OTHER VEHICLES</span>
                 <strong id="otherCount">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>SECRET LOCATIONS</span>
+                <strong id="secretLocationsCount">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>COLLECTABLE CARDS</span>
+                <strong id="collectableCardsCount">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>RARE GUNS</span>
+                <strong id="rareGunsCount">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>BIKES</span>
+                <strong id="bikesCount">0</strong>
             </div>
 
         </div>
@@ -124,7 +144,7 @@
     <main class="main-container">
 
 
-        <!-- CAR DETAILS PANEL -->
+        <!-- DETAILS PANEL -->
         <aside class="car-panel" id="carPanel">
 
             <div class="empty-state">
@@ -134,7 +154,7 @@
                 <h2>WELCOME TO LEONIDA</h2>
 
                 <p>
-                    Select a car marker on the map
+                    Select a marker on the map
                     to view its location and details.
                 </p>
 
@@ -148,7 +168,7 @@
 
             <div class="car-counter">
                 <span id="carCount">0</span>
-                <span class="counter-label">CARS DISCOVERED</span>
+                <span class="counter-label">ITEMS DISCOVERED</span>
             </div>
 
 
@@ -158,7 +178,7 @@
                 <h2>EXPLORE THE MAP</h2>
 
                 <p>
-                    Discover vehicles across Leonida.
+                    Discover vehicles, collectibles and secrets across Leonida.
                 </p>
 
             </div>
@@ -170,17 +190,23 @@
                 <input
                     type="text"
                     id="searchInput"
-                    placeholder="Search car name..."
+                    placeholder="Search item name..."
                 >
 
                 <select id="categoryFilter">
 
                     <option value="All">All Categories</option>
+
                     <option value="Sports Cars">Sports Cars</option>
                     <option value="Supercars">Supercars</option>
                     <option value="SUVs">SUVs</option>
                     <option value="Muscle Cars">Muscle Cars</option>
                     <option value="Other Vehicles">Other Vehicles</option>
+
+                    <option value="Secret Locations">Secret Locations</option>
+                    <option value="Collectable Cards">Collectable Cards</option>
+                    <option value="Rare Guns">Rare Guns</option>
+                    <option value="Bikes">Bikes</option>
 
                 </select>
 
@@ -195,14 +221,14 @@
     </main>
 
 
-    <!-- ADD / EDIT CAR MODAL -->
+    <!-- ADD / EDIT ITEM MODAL -->
     <div id="addCarModal" class="modal">
 
         <div class="modal-content">
 
             <div class="modal-header">
 
-                <h2>Add New Car</h2>
+                <h2>Add New Item</h2>
 
                 <button
                     type="button"
@@ -215,15 +241,15 @@
             </div>
 
 
-            <!-- ADD / EDIT CAR FORM -->
+            <!-- ADD / EDIT FORM -->
             <form id="addCarForm">
 
-                <label for="newCarName">Car Name</label>
+                <label for="newCarName">Item Name</label>
 
                 <input
                     type="text"
                     id="newCarName"
-                    placeholder="Enter car name"
+                    placeholder="Enter item name"
                     required
                 >
 
@@ -233,16 +259,22 @@
                 <select id="newCarCategory" required>
 
                     <option value="">Select Category</option>
+
                     <option value="Sports Cars">Sports Cars</option>
                     <option value="Supercars">Supercars</option>
                     <option value="SUVs">SUVs</option>
                     <option value="Muscle Cars">Muscle Cars</option>
                     <option value="Other Vehicles">Other Vehicles</option>
 
+                    <option value="Secret Locations">Secret Locations</option>
+                    <option value="Collectable Cards">Collectable Cards</option>
+                    <option value="Rare Guns">Rare Guns</option>
+                    <option value="Bikes">Bikes</option>
+
                 </select>
 
 
-                <label for="newCarImage">Car Picture</label>
+                <label for="newCarImage">Picture</label>
 
                 <input
                     type="file"
@@ -256,7 +288,7 @@
                 <input
                     type="text"
                     id="newCarLocation"
-                    placeholder="Enter car location"
+                    placeholder="Enter item location"
                     required
                 >
 
@@ -310,7 +342,7 @@
 
 
                 <button type="submit" class="save-car-btn">
-                    SAVE CAR
+                    SAVE ITEM
                 </button>
 
             </form>
@@ -322,7 +354,7 @@
 
     <!-- FOOTER -->
     <footer>
-        <p>GTA 6 Cardex — Independent fan-made vehicle location guide.</p>
+        <p>GTA 6 Cardex — Independent fan-made Leonida exploration guide.</p>
     </footer>
 
 
@@ -335,7 +367,7 @@
     <!-- SUPABASE CONFIGURATION -->
     <script src="supabase-config.js"></script>
 
-    <!-- MAIN CARDEx JAVASCRIPT -->
+    <!-- MAIN CARDEX JAVASCRIPT -->
     <script src="script.js"></script>
 
 </body>
