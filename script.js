@@ -1733,49 +1733,17 @@ function showCarDetails(car) {
 
 // ---------------- CATEGORY MARKER ICONS ----------------
 
+// ---------------- CATEGORY MARKER IMAGES ----------------
+
 function getCategoryMarkerSVG(category) {
-    const icons = {
-        "Secret Locations": {
-            color: "#F5C542",
-            svg: `<circle cx="24" cy="24" r="18" fill="none" stroke="#F5C542" stroke-width="2.5"/>
-                  <circle cx="24" cy="24" r="11" fill="none" stroke="#F5C542" stroke-width="2" opacity=".8"/>
-                  <circle cx="24" cy="24" r="4" fill="#F5C542"/>
-                  <path d="M24 4V13 M24 35V44 M4 24H13 M35 24H44" stroke="#F5C542" stroke-width="2.5" stroke-linecap="round"/>
-                  <path d="M24 24L37 11" stroke="#FFF1A8" stroke-width="2.5" stroke-linecap="round"/>`
-        },
-        "Collectable Cards": {
-            color: "#F0C66A",
-            svg: `<rect x="10" y="5" width="28" height="38" rx="4" fill="#172638" stroke="#F0C66A" stroke-width="2.5"/>
-                  <rect x="14" y="9" width="20" height="30" rx="2" fill="#263D55" stroke="#F0C66A" stroke-width="1.2"/>
-                  <path d="M17 31L24 17L31 31Z" fill="#F0C66A" opacity=".95"/>
-                  <circle cx="24" cy="25" r="3" fill="#172638"/>
-                  <path d="M18 13H30" stroke="#FFF1A8" stroke-width="1.5" stroke-linecap="round"/>`
-        },
-        "Rare Guns": {
-            color: "#EF4B55",
-            svg: `<circle cx="24" cy="24" r="20" fill="#351A24" stroke="#EF4B55" stroke-width="2.5"/>
-                  <path d="M10 17H34L39 20H44V24H33L29 22H21L19 27H16L17 22H10Z" fill="#F5F0F0" stroke="#EF4B55" stroke-width="1" stroke-linejoin="round"/>
-                  <path d="M23 22L26 22L25 32H21Z" fill="#F5F0F0"/>
-                  <path d="M12 14H30" stroke="#FF9AA0" stroke-width="1.5" stroke-linecap="round"/>`
-        },
-        "Bikes": {
-            color: "#39D9E8",
-            svg: `<circle cx="12" cy="33" r="7" fill="none" stroke="#39D9E8" stroke-width="2.5"/>
-                  <circle cx="37" cy="33" r="7" fill="none" stroke="#39D9E8" stroke-width="2.5"/>
-                  <path d="M12 33L20 20L29 33H12L24 33L31 19L37 33M18 20H25M29 16H34" fill="none" stroke="#E8FDFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M24 17L28 17" stroke="#39D9E8" stroke-width="2.5" stroke-linecap="round"/>`
-        }
+    const markerImages = {
+        "Secret Locations": "assets/markers/secret-locations.png",
+        "Collectable Cards": "assets/markers/collectable-cards.png",
+        "Rare Guns": "assets/markers/rare-guns.png",
+        "Bikes": "assets/markers/bikes.png"
     };
 
-    const item = icons[category];
-    if (!item) return null;
-
-    return {
-        color: item.color,
-        html: `<div class="cardex-category-marker" style="--category-color:${item.color}">
-            <svg viewBox="0 0 48 48" width="38" height="38" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${item.svg}</svg>
-        </div>`
-    };
+    return markerImages[category] || null;
 }
 
 
@@ -1808,17 +1776,26 @@ function showCars(cars) {
             "#9DAABD";
 
 
+const categoryMarker = getCategoryMarkerSVG(car.category);
 
-                const categoryMarker = getCategoryMarkerSVG(car.category);
-
-        const markerIcon = L.divIcon({
-            className: "",
-            html: categoryMarker
-                ? categoryMarker.html
-                : `<div class="car-map-marker" style="--marker-color:${markerColor}"><span></span></div>`,
-            iconSize: categoryMarker ? [42, 42] : [30, 38],
-            iconAnchor: categoryMarker ? [21, 21] : [15, 38]
-        });
+const markerIcon = L.divIcon({
+    className: "",
+    html: categoryMarker
+        ? `<img
+            src="${categoryMarker}"
+            alt="${escapeHTML(car.category)}"
+            style="
+                width: 56px;
+                height: 64px;
+                display: block;
+                object-fit: contain;
+                filter: drop-shadow(0 2px 5px rgba(0,0,0,.55));
+            "
+        >`
+        : `<div class="car-map-marker" style="--marker-color:${markerColor}"><span></span></div>`,
+    iconSize: categoryMarker ? [56, 64] : [30, 38],
+    iconAnchor: categoryMarker ? [28, 64] : [15, 38]
+});
 
 
 
